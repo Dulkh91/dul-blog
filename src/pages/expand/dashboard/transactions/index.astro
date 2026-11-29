@@ -79,7 +79,8 @@ try {
       មិនទាន់មាន transaction ណាមួយនៅឡើយទេ។
     </div>
     ):(
-      <div class=" rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+      <div class=" w-full overflow-x-scroll">
+      <div class=" w-full rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
         <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-300 overflow-x-auto">
           <thead class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             <tr>
@@ -118,7 +119,7 @@ try {
                 <td class="px-4 py-3 text-xs text-zinc-500" data-cell="category ">
                   {t.category || '-'}
                 </td>
-                <td class="px-4 py-3 text-xs text-zinc-500">
+                <td class="px-4 py-3 text-xs text-zinc-500 md:w-40">
                   {t.createdAt ? formatDateTime(t.createdAt) : '-'}
                 </td>
                 <td class="px-4 py-3">
@@ -160,6 +161,7 @@ try {
             ))}
           </tbody>
         </table>
+      </div>
       </div>
     ))}
 

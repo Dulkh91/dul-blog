@@ -66,7 +66,7 @@ export function AddExpandTransaction (){
         setNoteMessage(null)
 
         try {
-            let saved = 1
+            let saved = 0
             for(const payload of payloads){
                 const response = await fetch("/api/expandtrack/transactions",{
                 method: "POST",
@@ -75,7 +75,7 @@ export function AddExpandTransaction (){
              })
              const result = await response.json().catch(()=>({}))
              if(!response.ok){
-                throw new Error(`${result.error || "មិនអាចរក្សាទុក transaction បានទេ។"} (រក្សាទុកបាន ${saved}/${payloads.length})`)
+                throw new Error(`${result.error || "មិនអាចរក្សាទុក transaction បានទេ។"} (រក្សាទុកបាន ${saved}/${payloads.length-1})`)
              }
              saved += 1;
             }
@@ -115,9 +115,9 @@ export function AddExpandTransaction (){
                         )}
                     </div>
                     <div className=" grid  grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 align-middle">
-                        <label className={labelClass}>ចំណងជើង<input type="text" className={fieldClass} placeholder="ឈ្មោះទំនិញ" name="title" maxLength={120} required /></label>
+                        <label className={`${labelClass} col-span-2 md:col-span-1` }>ចំណងជើង<input type="text" className={fieldClass} placeholder="ឈ្មោះទំនិញ" name="title" maxLength={120} required /></label>
                         <label className={`${labelClass} shrink-0 `}>ប្រភេទ<select className={`${fieldClass} `} name="type" defaultValue="EXPENSE"><option value="EXPENSE">ចំណាយ (EXPENSE)</option><option value="INCOME">ចំណូល (INCOME)</option></select></label>
-                        <label className={labelClass}>ចំនួនទឹកប្រាក់<AmountInput  name="amount" placeholder="50,000" required /></label>
+                        
                         {/* <label className={labelClass}>រូបិយប័ណ្ណ<input  className={fieldClass} name="currency" defaultValue={"៛"} maxLength={8} required /></label> */}
                         {/* Create category by retrieve db */}
                             {category &&
@@ -130,6 +130,7 @@ export function AddExpandTransaction (){
                                     }))}
                                 />
                             }
+                            <label className={`${labelClass} col-span-2 md:col-span-1`}>ចំនួនទឹកប្រាក់<AmountInput  name="amount" placeholder="50,000" required /></label>
                     </div>
                 <label className={labelClass}>កំណត់ចំណាំ<textarea className={fieldClass} name="note" rows={1} placeholder="បន្ថែមព័ត៌មានលម្អិត (មិនចាំបាច់)" maxLength={1000} /></label>
             </section>
