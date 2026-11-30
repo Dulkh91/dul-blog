@@ -146,6 +146,39 @@
 }
 
 /* Tiptap & Prose Table Styling */
+.prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prose img,
+.prose video,
+.prose iframe {
+  max-width: 100%;
+}
+
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose :not(pre) > code {
+  border-radius: 0.25rem;
+  background-color: #e5e7eb;
+  padding: 0.125rem 0.35rem;
+  color: inherit;
+  font-weight: 500;
+}
+
+.dark .prose :not(pre) > code {
+  background-color: #3f3f46;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
 .prose table,
 .tiptap table {
   width: 100%;
@@ -281,4 +314,33 @@
 .code-block pre {
   margin: 0;
   padding: 16px;
+}
+
+
+.video-container {
+
+position: relative;
+
+padding-bottom: 56.25%;
+
+padding-top: 30px;
+
+height: 0;
+
+overflow: hidden;
+
+}
+
+.video-container iframe{
+
+position: absolute;
+
+top: 0;
+
+left: 0;
+
+width: 100%;
+
+height: 100%;
+
 }
