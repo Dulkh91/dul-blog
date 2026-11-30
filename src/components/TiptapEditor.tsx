@@ -1,10 +1,49 @@
 
 import { useEditor, EditorContent } from '@tiptap/react';
+import { Node } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table';
 import { useRef, useState } from 'react';
 import { HtmlMode } from './HtmlMode';
+
+const VideoEmbed = Node.create({
+  name: 'videoEmbed',
+  group: 'block',
+  atom: true,
+  selectable: true,
+
+  addAttributes() {
+    return {
+      src: { default: null },
+      title: { default: null },
+      frameborder: { default: '0' },
+      allow: { default: null },
+      allowfullscreen: { default: true },
+    };
+  },
+
+  parseHTML() {
+    return [{
+      tag: 'div.video-container',
+      getAttrs: (element) => {
+        const iframe = element.querySelector('iframe');
+        if (!iframe) return false;
+        return {
+          src: iframe.getAttribute('src'),
+          title: iframe.getAttribute('title'),
+          frameborder: iframe.getAttribute('frameborder') ?? '0',
+          allow: iframe.getAttribute('allow'),
+          allowfullscreen: iframe.hasAttribute('allowfullscreen'),
+        };
+      },
+    }];
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ['div', { class: 'video-container' }, ['iframe', HTMLAttributes]];
+  },
+});
 
 interface TiptapEditorProps {
   content?: string;
@@ -126,6 +165,7 @@ export default function TiptapEditor({ content = '', onChange }: TiptapEditorPro
   const editor = useEditor({
     extensions: [
       StarterKit,
+      VideoEmbed,
       Image.configure({
         HTMLAttributes: {
           class: 'max-w-full h-auto rounded-lg',

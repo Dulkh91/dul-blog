@@ -35,6 +35,13 @@ function toPlainText(value: string) {
     .trim();
 }
 
+function renderInlineCode(html: string) {
+  return html.split(/(<[^>]*>)/g).map((part) => {
+    if (part.startsWith('<')) return part;
+    return part.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  }).join('');
+}
+
 const categorySlug = Astro.params.category;
 const slug = Astro.params.slug;
 let post: DisplayPost | null = null;
@@ -96,7 +103,7 @@ else if (!post) Astro.response.status = 404;
           {/* {post.category && <span class="rounded border px-2 py-0.5">{post.category.name}</span>} */}
         </div>
       </header>
-      <article class="prose prosee-sm md:prose-lg dark:prose-invert mt-2 max-w-none rounded-xl bg-white p-6 dark:bg-zinc-900 sm:p-8" set:html={post.content} />
+      <article class="prose prosee-sm md:prose-lg dark:prose-invert mt-2 max-w-none rounded-xl bg-white p-6 dark:bg-zinc-900 sm:p-8" set:html={renderInlineCode(post.content)} />
       {post.tags.length > 0 && (
           <ul class="flex flex-wrap border-t border-gray-200 dark:border-0 rounded-t-xl transition-colors duration-300 bg-white p-2 dark:bg-zinc-900 mt-2 gap-2">
             <li class=" bg-white  dark:bg-zinc-900 transition-colors duration-300 px-2">Tag:</li>
