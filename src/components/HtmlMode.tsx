@@ -2,7 +2,6 @@ import type React from 'react';
 import { useRef, useState, useEffect } from 'react';
 import { EditorContent, type Editor } from '@tiptap/react';
 import Prism from 'prismjs';
-import 'prismjs/components/prism-markup';
 import {
   ResizableHandle,
   ResizablePanel,

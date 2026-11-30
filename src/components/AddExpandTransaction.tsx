@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { collection, getDocs } from "firebase/firestore"
-import { db } from "../../../../lib/firebase"
+import { db } from "../lib/firebase"
 import { SelectField } from "./SelectField"
 import { AmountInput } from "./AmountInput"
 

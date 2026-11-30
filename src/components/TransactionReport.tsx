@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { collection, getDocs, Timestamp } from "firebase/firestore";
-import { db } from "../../../../lib/firebase";
+import { db } from "../lib/firebase";
 import { BarChart } from "./BarChart";
 import { formatDateTime } from "@components/lib/date";
 import { StatCard, type StatEntry } from "./StatCard";
