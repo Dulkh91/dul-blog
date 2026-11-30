@@ -9,7 +9,6 @@ interface DataProp {
   currency?: string;
 }
 
-// BarChart({ data }: { data: { date: string; income: number; expense: number }[] }
 export function BarChart({ data, currency = "" }: DataProp) {
   if (!data.length) return <p className="text-center text-xs text-zinc-400 py-8">គ្មានទិន្ន័យ</p>;
   const maxVal = Math.max(...data.flatMap((d) => [d.income, d.expense]), 1);

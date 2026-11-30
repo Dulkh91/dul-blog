@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../../../lib/firebase";
+import { db } from "../lib/firebase";
 
 const DEFAULT_CURRENCY = "៛";
 const ADD_CURRENCY_OPTION = "__add_currency__";
