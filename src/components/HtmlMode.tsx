@@ -1,7 +1,6 @@
 import type React from 'react';
-import { useRef, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { EditorContent, type Editor } from '@tiptap/react';
-import Prism from 'prismjs';
 import {
   ResizableHandle,
   ResizablePanel,
@@ -27,8 +26,6 @@ export function HtmlMode({
   editor,
 }: HtmlModeProps) {
   const [orientation, setOrientation] = useState<'horizontal' | 'vertical'>('horizontal');
-  const highlightRef = useRef<HTMLPreElement>(null);
-  const highlightedHtml = Prism.highlight(htmlInput, Prism.languages.markup, 'markup');
 
   useEffect(() => {
     const update = () =>
@@ -96,23 +93,12 @@ export function HtmlMode({
                         <span className="text-zinc-500 hidden sm:inline">អ្នកអាចសរសេរ ឬ paste HTML ចូលដោយផ្ទាល់</span>
                     </div>
                     <div className="html-source-editor relative flex-1 p-2 overflow-hidden">
-                        <pre
-                          ref={highlightRef}
-                          aria-hidden="true"
-                          className="html-source-highlight pointer-events-none absolute inset-2 m-0 overflow-auto bg-transparent p-3 font-mono text-xs sm:text-sm leading-relaxed"
-                        ><code className="language-markup" dangerouslySetInnerHTML={{ __html: `${highlightedHtml}\n` }} /></pre>
                         <textarea
                         id="tiptap-html-input"
                         value={htmlInput}
                         onChange={handleTextChange}
-                        onScroll={(e) => {
-                          if (highlightRef.current) {
-                            highlightRef.current.scrollTop = e.currentTarget.scrollTop;
-                            highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
-                          }
-                        }}
                         spellCheck={false}
-                        className="relative w-full h-full resize-none bg-transparent p-3 font-mono text-xs sm:text-sm leading-relaxed overflow-auto focus:outline-none"
+                        className="relative z-10 w-full h-full resize-none bg-transparent p-3 font-mono text-xs sm:text-sm leading-relaxed overflow-auto focus:outline-none"
                         placeholder="<p>សរសេរ ឬ paste HTML នៅទីនេះ...</p>"
                         />
                     </div>

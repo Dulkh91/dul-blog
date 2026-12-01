@@ -248,48 +248,13 @@
 }
 
 .html-source-editor textarea {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  color: #1f2937;
+  -webkit-text-fill-color: #1f2937;
   caret-color: #111827;
 }
-
-.html-source-highlight code {
-  color: #1f2937 !important;
-  text-shadow: none !important;
-}
-
-.html-source-highlight .token.comment,
-.html-source-highlight .token.prolog,
-.html-source-highlight .token.doctype,
-.html-source-highlight .token.cdata {
-  color: #64748b;
-}
-
-.html-source-highlight .token.punctuation {
-  color: #475569;
-}
-
-.html-source-highlight .token.tag,
-.html-source-highlight .token.selector,
-.html-source-highlight .token.keyword {
-  color: #0369a1;
-}
-
-.html-source-highlight .token.attr-name {
-  color: #92400e;
-}
-
-.html-source-highlight .token.attr-value,
-.html-source-highlight .token.string {
-  color: #15803d;
-}
-
-.html-source-highlight .token.entity,
-.html-source-highlight .token.operator,
-.html-source-highlight .token.url {
-  color: #be123c;
-}
-
 
 .code-block {
   border-radius: 8px;
