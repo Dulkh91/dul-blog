@@ -257,7 +257,7 @@ export default function TiptapEditor({ content = '', onChange }: TiptapEditorPro
 
   const openHtmlMode = () => {
     const current = editor?.getHTML() ?? '';
-    setHtmlInput(current);
+    setHtmlInput(formatHtmlDocument(current));
     setOriginalHtml(current);
     setIsHtmlMode(true);
   };
