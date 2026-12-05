@@ -177,7 +177,7 @@ export function AddTransiction({ userId, workspaces, initialWorkspaceId = "" }: 
               <label className={`${labelClass} shrink-0 `}>ប្រភេទ<select className={`${fieldClass} `} name="type" defaultValue="EXPENSE"><option value="EXPENSE">ចំណាយ (EXPENSE)</option><option value="INCOME">ចំណូល (INCOME)</option></select></label>
               <label className={`${labelClass} `}>បរិមាណ<input className={fieldClass} name="quantity" type="number" min="0" step="any" defaultValue="1" required /></label>
               <label className={labelClass}>ឯកតា<input className={fieldClass} name="unit" placeholder="ឧ. kg, ដុំ" maxLength={30} required /></label>
-              <label className={labelClass}>ចំនួនទឹកប្រាក់<input className={fieldClass} name="amount" type="number" min="0" step="any" placeholder="50000" required /></label>
+              <label className={labelClass}>ចំនួនទឹកប្រាក់<input className={fieldClass} name="amount" type="number" min="0" step="any" placeholder="100" required /></label>
               <label className={labelClass}>រូបិយប័ណ្ណ<input key={`${workspaceId}-${rowId}`} className={fieldClass} name="currency" defaultValue={selectedWorkspace?.currency || "KHR"} maxLength={8} required /></label>
               <label className={labelClass}>
                 Category

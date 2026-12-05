@@ -93,8 +93,8 @@ try {
             </tr>
           </thead>
           <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700" id="transactions-tbody">
-            {transactions.map((t) => (
-              <tr class="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors" data-row-id={t.id}>
+            {transactions.map((t, index) => (
+              <tr class="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors" data-row-id={t.id} data-transaction-row hidden={index >= 10}>
                 <td class="px-4 py-3 font-medium text-zinc-900 dark:text-white" data-cell="title">
                   {t.title}
                 </td>
@@ -104,7 +104,7 @@ try {
                       ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300'
                       : 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
                   }`}>
-                    {t.type}
+                    {t.type === "EXPENSE"? "ចំណាយ": "ចំណូល"}
                   </span>
                 </td>
                 <td class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100 " data-cell="amount">
@@ -162,6 +162,9 @@ try {
           </tbody>
         </table>
       </div>
+      <div id="transactions-load-more" class="py-5 text-center text-sm text-zinc-500 dark:text-zinc-400" aria-live="polite">
+        <span id="transactions-load-more-label">ចុះក្រោមដើម្បីបង្ហាញទិន្នន័យ ១០ បន្ទាប់</span>
+      </div>
       </div>
     ))}
 
@@ -204,6 +207,38 @@ try {
 
 <script>
   import { isAddTransaction } from "../../../../stores/store";
+
+  // Reveal transactions in batches of ten as the user scrolls to the bottom.
+  const transactionRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-transaction-row]'));
+  const loadMore = document.getElementById('transactions-load-more');
+  const loadMoreLabel = document.getElementById('transactions-load-more-label');
+  let visibleTransactionCount = 10;
+  const revealNextTransactions = () => {
+    const nextCount = Math.min(visibleTransactionCount + 10, transactionRows.length);
+    transactionRows.slice(visibleTransactionCount, nextCount).forEach((row) => { row.hidden = false; });
+    visibleTransactionCount = nextCount;
+    if (visibleTransactionCount >= transactionRows.length) {
+      loadMore?.remove();
+      observer?.disconnect();
+    }
+  };
+  const observer = loadMore && 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) revealNextTransactions();
+      }, { rootMargin: '200px' })
+    : null;
+  if (observer && loadMore) observer.observe(loadMore);
+  else if (loadMoreLabel) loadMoreLabel.textContent = 'សូមប្រើប៊ូតុងបង្ហាញទិន្នន័យបន្ទាប់';
+
+  // Keep a manual fallback for browsers without IntersectionObserver.
+  if (!observer && loadMore) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rounded-lg border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800';
+    button.textContent = 'បង្ហាញ ១០ ទៀត';
+    button.addEventListener('click', revealNextTransactions);
+    loadMore.replaceChildren(button);
+  }
 
   document.addEventListener('click', (event) => {
     const target = event.target;

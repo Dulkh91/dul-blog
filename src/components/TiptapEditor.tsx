@@ -164,7 +164,10 @@ export default function TiptapEditor({ content = '', onChange }: TiptapEditorPro
 
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      // Keep links parsed and serialized when HTML is loaded or applied.
+      StarterKit.configure({
+        link: { openOnClick: false },
+      }),
       VideoEmbed,
       Image.configure({
         HTMLAttributes: {
@@ -265,7 +268,9 @@ export default function TiptapEditor({ content = '', onChange }: TiptapEditorPro
   const applyHtml = () => {
     if (htmlInput.trim()) {
       editor?.commands.setContent(htmlInput);
-      onChange(htmlInput);
+      // Save Tiptap's parsed HTML so the stored value matches what will reopen
+      // in the editor (including supported marks such as <a href="...">).
+      if (editor) onChange(editor.getHTML());
     }
     setIsHtmlMode(false);
   };

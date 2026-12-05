@@ -130,7 +130,7 @@ export function AddExpandTransaction (){
                                     }))}
                                 />
                             }
-                            <label className={`${labelClass} col-span-2 md:col-span-1`}>ចំនួនទឹកប្រាក់<AmountInput  name="amount" placeholder="50,000" required /></label>
+                            <label className={`${labelClass} col-span-2 md:col-span-1`}>ចំនួនទឹកប្រាក់<AmountInput  name="amount" placeholder="1,200" required /></label>
                     </div>
                 <label className={labelClass}>កំណត់ចំណាំ<textarea className={fieldClass} name="note" rows={1} placeholder="បន្ថែមព័ត៌មានលម្អិត (មិនចាំបាច់)" maxLength={1000} /></label>
             </section>
