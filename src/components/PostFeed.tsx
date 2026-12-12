@@ -5,7 +5,8 @@ import 'aos/dist/aos.css';
 import SearchTitle from './SearchTitle';
 import { ListCard } from './ListCard';
 import { GridCard } from './GridCard';
-import type { PostFeedItem } from './types/PostFeedItem';
+import type { PostFeedItem } from './types/postFeedItem';
+import { fetchPosts } from '../stores/userFetch';
 
 interface Props {
   initialPosts: PostFeedItem[];
@@ -79,14 +80,14 @@ export default function PostFeed({ initialPosts, totalPages: initialTotalPages, 
     setError('');
 
     try {
-      const params = new URLSearchParams({ page: String(page + 1), limit: '6' });
-      if (query) params.set('q', query);
-      if (category) params.set('category', category);
-      if (tag) params.set('tag', tag);
-
-      const response = await fetch(`/api/posts/posts?${params.toString()}`);
-      if (!response.ok) throw new Error('មិនអាចទាញយកអត្ថបទបន្ថែមបានទេ។');
-      const result = await response.json() as PostsResponse;
+      const result = await fetchPosts({
+        baseUrl: window.location.href,
+        page: page + 1,
+        limit: 6,
+        query,
+        category,
+        tag,
+      }) as PostsResponse;
       setPosts((current) => [...current, ...(result.posts ?? [])]);
       setPage(result.pagination?.page ?? page + 1);
       setTotalPages(result.pagination?.totalPages ?? totalPages);
